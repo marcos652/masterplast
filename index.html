@@ -15,6 +15,23 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // Roda antes da primeira pintura: sem isto, quem usa tema escuro veria
+      // um flash branco enquanto o bundle carrega. Escolha salva vence a
+      // preferência do sistema.
+      (function () {
+        try {
+          var saved = localStorage.getItem('mp-theme');
+          var system = window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
+          document.documentElement.dataset.theme =
+            saved === 'dark' || saved === 'light' ? saved : system;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -72,7 +72,7 @@
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--border);
-  background: #f8faf9;
+  background: var(--surface-subtle);
   height: 380px;
   display: flex;
   align-items: center;
@@ -82,7 +82,7 @@
 .productImage {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.4s ease;
 }
 
@@ -177,7 +177,7 @@
 }
 
 .qtyControls button {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 6px;
   width: 30px;
@@ -225,7 +225,7 @@
 
 .addCartBtn {
   background-color: var(--primary);
-  color: white;
+  color: var(--on-primary);
   padding: 0.9rem;
   border-radius: 8px;
   font-weight: 700;
@@ -293,7 +293,7 @@
 }
 
 .noReviews {
-  color: #6b7280;
+  color: var(--text-muted);
   font-size: 0.95rem;
   text-align: center;
   padding: 1.5rem 0;
@@ -334,7 +334,7 @@
   height: 40px;
   border-radius: 50%;
   background: var(--primary);
-  color: white;
+  color: var(--on-primary);
   font-weight: 700;
   font-size: 1.1rem;
   display: flex;
@@ -358,7 +358,7 @@
   align-items: center;
   gap: 0.25rem;
   font-size: 0.75rem;
-  color: #16a34a;
+  color: var(--success-text);
   font-weight: 600;
 }
 
@@ -411,13 +411,13 @@
 .relatedImage {
   height: 130px;
   overflow: hidden;
-  background: #f8faf9;
+  background: var(--surface-subtle);
 }
 
 .relatedImage img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.3s ease;
 }
 

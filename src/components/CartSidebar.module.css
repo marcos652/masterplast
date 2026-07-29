@@ -62,7 +62,7 @@
 .continueBtn {
   margin-top: 1rem;
   background-color: var(--primary);
-  color: white;
+  color: var(--on-primary);
   padding: 0.75rem 1.5rem;
   border-radius: var(--radius);
   font-weight: 600;

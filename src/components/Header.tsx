@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ShoppingCart } from 'lucide-react';
+import { ShoppingCart, Moon, Sun } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { subscribeToProducts, type FirestoreProduct } from '../services/productService';
 import { categorySlug } from '../lib/styleUtils';
+import { useTheme } from '../lib/theme';
 import styles from './Header.module.css';
 
 export function Header() {
   const { cartCount, toggleCart } = useCart();
+  const { theme, toggle: toggleTheme } = useTheme();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [products, setProducts] = useState<FirestoreProduct[]>([]);
@@ -54,10 +56,21 @@ export function Header() {
           </nav>
         )}
 
-        <button className={styles.cartButton} onClick={toggleCart} aria-label="Abrir carrinho">
-          <ShoppingCart size={24} />
-          {cartCount > 0 && <span className={styles.badge}>{cartCount}</span>}
-        </button>
+        <div className={styles.actions}>
+          <button
+            className={styles.iconButton}
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
+            title={theme === 'dark' ? 'Tema claro' : 'Tema escuro'}
+          >
+            {theme === 'dark' ? <Sun size={22} /> : <Moon size={22} />}
+          </button>
+
+          <button className={styles.cartButton} onClick={toggleCart} aria-label="Abrir carrinho">
+            <ShoppingCart size={24} />
+            {cartCount > 0 && <span className={styles.badge}>{cartCount}</span>}
+          </button>
+        </div>
       </div>
     </header>
   );

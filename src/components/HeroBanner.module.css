@@ -6,9 +6,9 @@
      às pílulas de vidro algo real para desfocar. */
   background: linear-gradient(
     168deg,
-    rgba(255, 255, 255, 0.86) 0%,
-    rgba(245, 250, 247, 0.70) 55%,
-    rgba(234, 243, 238, 0.62) 100%
+    var(--hero-from) 0%,
+    var(--hero-via) 55%,
+    var(--hero-to) 100%
   );
   color: var(--text-main);
   padding: 5rem 1.5rem 4rem;
@@ -26,7 +26,7 @@
   height: 200%;
   /* Brilho muito mais discreto: sobre fundo claro, o mesmo valor de antes
      viraria uma mancha. */
-  background: radial-gradient(ellipse at center, rgba(37, 77, 51, 0.045) 0%, transparent 62%);
+  background: radial-gradient(ellipse at center, var(--hero-glow) 0%, transparent 62%);
   pointer-events: none;
 }
 
@@ -35,6 +35,12 @@
   inset: 0;
   /* Padrão em verde escuro: o original era branco, invisível sobre claro. */
   background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23254d33' fill-opacity='0.035'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* O padrão é um data URI: a cor está dentro do SVG e não aceita variável CSS.
+   Então no escuro trocamos a imagem inteira por uma versão clara. */
+:global(:root[data-theme='dark']) .overlay {
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.030'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 
 .content {

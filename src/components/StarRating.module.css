@@ -16,7 +16,7 @@
 }
 
 .starBg {
-  color: #d1d5db;
+  color: var(--star-empty);
 }
 
 .starFill {

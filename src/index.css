@@ -1,18 +1,49 @@
+/* ============================================================
+   TEMA CLARO (padrão)
+
+   O tema é resolvido por um script inline no index.html, que grava
+   data-theme="light|dark" no <html> antes da primeira pintura — sem isso
+   haveria um flash branco ao carregar no escuro.
+
+   Regra de nomes: tokens com papel semântico, não literal. --primary-dark
+   é "verde de texto/título" e INVERTE no escuro; --brand-ink é "superfície
+   sempre escura" e NÃO inverte. Confundir os dois foi o que quase deu
+   branco-no-branco no Toast.
+   ============================================================ */
+
 :root {
+  color-scheme: light;
+
   --primary: #254d33;
+  --primary-hover: #1b3825;
+  /* Papel de TEXTO: títulos, preço, logo. Inverte no escuro. */
   --primary-dark: #1b3825;
+  --primary-light: #6ec295;
   --secondary: #e8f3ec;
+  /* Texto que fica SOBRE --primary. */
+  --on-primary: #ffffff;
+  /* Superfície que é escura nos dois temas (Toast). NÃO inverte. */
+  --brand-ink: #1b3825;
+
   /* Paleta clara: superfícies brancas e quase-brancas. Fundo com um sopro de
      verde só para o cartão branco ainda se destacar dele. */
   --background: #fafbfa;
   --surface: #ffffff;
+  --surface-subtle: #f9fafb;
   --text-main: #2b2f2c;
   --text-muted: #6b7280;
   --border: #e3e9e5;
+  --input-border: #d1d5db;
 
   /* Laranja é a ÚNICA cor de ação do site: CTA, botão do card, contador do
      carrinho. Sendo quente, contrasta por matiz com todas as superfícies
      verdes — verde sobre verde só se separaria por luminosidade. */
+  --accent: #f97316;
+  --accent-hover: #ea580c;
+  --accent-soft: #fff1e7;
+  /* Cor do texto quando ele fica sobre --accent-soft. */
+  --accent-text: #ea580c;
+
   /* --- Vidro (estilo iOS) ---
      saturate(180%) é a assinatura do efeito: faz a cor que está atrás
      "vazar" saturada pelo fosco, em vez de virar cinza leitoso. */
@@ -23,23 +54,95 @@
   /* Fio de luz na aresta superior — imita a espessura do vidro. */
   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8);
 
-  --accent: #f97316;
-  --accent-hover: #ea580c;
-  --accent-soft: #fff1e7;
-
-  /* Verde claro derivado do matiz da marca, para destaque de texto sobre o
-     verde escuro. Substitui o #4ade80 do Tailwind, que era neon e não
-     pertencia à mesma família de #254d33. */
-  --primary-light: #6ec295;
   /* Sombras em duas camadas (contato + difusa) e tingidas com o verde da
      marca em vez de cinza puro — é o que dá profundidade sem parecer caixa. */
   --shadow-sm: 0 1px 2px rgba(27,56,37,.06), 0 2px 8px -2px rgba(27,56,37,.07);
   --shadow-md: 0 1px 2px rgba(27,56,37,.06), 0 8px 24px -4px rgba(27,56,37,.11);
   --shadow-lg: 0 2px 4px rgba(27,56,37,.06), 0 18px 40px -8px rgba(27,56,37,.16);
 
+  /* Hero e ambiente do fundo. */
+  --hero-from: rgba(255, 255, 255, 0.86);
+  --hero-via: rgba(245, 250, 247, 0.70);
+  --hero-to: rgba(234, 243, 238, 0.62);
+  --hero-glow: rgba(37, 77, 51, 0.045);
+
+  /* Detalhes de UI que precisam de par claro/escuro. */
+  --star-empty: #d1d5db;
+  --track: #e5e7eb;
+  --skeleton-a: rgba(37, 77, 51, 0.07);
+  --skeleton-b: rgba(37, 77, 51, 0.13);
+
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-text: #b91c1c;
+  --success-bg: #f0fdf4;
+  --success-border: #bbf7d0;
+  --success-text: #15803d;
+
   --radius: 14px;
   --radius-sm: 10px;
   --radius-pill: 999px;
+}
+
+/* ============================================================
+   TEMA ESCURO
+   ============================================================ */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* O verde da marca clareia para ser legível sobre fundo escuro; quem fica
+     sobre ele passa a precisar de texto escuro, daí --on-primary invertido. */
+  --primary: #7fd0a3;
+  --primary-hover: #9adcb8;
+  --primary-dark: #dcefe4;
+  --primary-light: #8fdcb0;
+  --secondary: rgba(127, 208, 163, 0.14);
+  --on-primary: #0c1310;
+  /* Não inverte: continua sendo a superfície escura da marca. */
+  --brand-ink: #0a100d;
+
+  --background: #0e1411;
+  --surface: #161d19;
+  --surface-subtle: rgba(255, 255, 255, 0.032);
+  --text-main: #e6ece8;
+  --text-muted: #9aa8a1;
+  --border: #26302a;
+  --input-border: #333e37;
+
+  /* Laranja um passo mais claro: o #f97316 fica pesado sobre fundo escuro. */
+  --accent: #fb8b3c;
+  --accent-hover: #fca055;
+  --accent-soft: rgba(251, 139, 60, 0.16);
+  --accent-text: #fdba74;
+
+  /* Vidro escuro: em vez de branco a 60%, branco a 5% sobre fundo escuro. */
+  --glass-bg: rgba(255, 255, 255, 0.055);
+  --glass-bg-strong: rgba(22, 29, 25, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+
+  /* Sombra no escuro precisa de preto real: verde tingido desaparece. */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.40), 0 2px 8px -2px rgba(0,0,0,.35);
+  --shadow-md: 0 1px 2px rgba(0,0,0,.45), 0 8px 24px -4px rgba(0,0,0,.50);
+  --shadow-lg: 0 2px 4px rgba(0,0,0,.45), 0 18px 40px -8px rgba(0,0,0,.60);
+
+  --hero-from: rgba(22, 29, 25, 0.82);
+  --hero-via: rgba(17, 24, 20, 0.66);
+  --hero-to: rgba(14, 20, 17, 0.58);
+  --hero-glow: rgba(127, 208, 163, 0.075);
+
+  --star-empty: #3a453e;
+  --track: #2b352f;
+  --skeleton-a: rgba(255, 255, 255, 0.05);
+  --skeleton-b: rgba(255, 255, 255, 0.11);
+
+  --danger-bg: rgba(239, 68, 68, 0.13);
+  --danger-border: rgba(239, 68, 68, 0.30);
+  --danger-text: #fca5a5;
+  --success-bg: rgba(34, 197, 94, 0.13);
+  --success-border: rgba(34, 197, 94, 0.30);
+  --success-text: #86efac;
 }
 
 * {
@@ -60,8 +163,18 @@ body {
   background-attachment: fixed;
   color: var(--text-main);
   line-height: 1.5;
+  transition: background-color 0.25s ease, color 0.25s ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* No escuro as manchas precisam CLAREAR o fundo, não escurecer: as mesmas
+   cores do tema claro seriam invisíveis sobre #0e1411. */
+:root[data-theme='dark'] body {
+  background-image:
+    radial-gradient(at 10% 6%, rgba(127, 208, 163, 0.09) 0px, transparent 55%),
+    radial-gradient(at 90% 3%, rgba(251, 139, 60, 0.07) 0px, transparent 48%),
+    radial-gradient(at 72% 88%, rgba(110, 194, 149, 0.06) 0px, transparent 55%);
 }
 
 /* Tracking negativo em peso alto: o detalhe que separa um título atual de um
@@ -76,19 +189,20 @@ h1 {
 }
 
 /* Sem suporte a backdrop-filter, ou com o usuário pedindo menos
-   transparência no sistema: as superfícies viram brancas sólidas. */
+   transparência: as superfícies viram sólidas. Usa --surface, não #fff, para
+   o fallback também valer no tema escuro. */
 @supports not (backdrop-filter: blur(1px)) {
   :root {
-    --glass-bg: #ffffff;
-    --glass-bg-strong: #ffffff;
+    --glass-bg: var(--surface);
+    --glass-bg-strong: var(--surface);
     --glass-border: var(--border);
   }
 }
 
 @media (prefers-reduced-transparency: reduce) {
   :root {
-    --glass-bg: #ffffff;
-    --glass-bg-strong: #ffffff;
+    --glass-bg: var(--surface);
+    --glass-bg-strong: var(--surface);
     --glass-border: var(--border);
     --glass-blur: none;
   }
@@ -117,4 +231,5 @@ button {
   border: none;
   background: none;
   font-family: inherit;
+  color: inherit;
 }

@@ -3,7 +3,7 @@
   bottom: 100px;
   left: 50%;
   transform: translateX(-50%);
-  background-color: var(--primary-dark);
+  background-color: var(--brand-ink);
   color: white;
   padding: 0.85rem 1.5rem;
   border-radius: 50px;
