@@ -1,0 +1,53 @@
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.stars {
+  display: flex;
+  gap: 1px;
+}
+
+.starWrapper {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+}
+
+.starBg {
+  color: #d1d5db;
+}
+
+.starFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  color: #f59e0b;
+  white-space: nowrap;
+}
+
+.number {
+  font-weight: 700;
+  color: #f59e0b;
+}
+
+/* Sizes */
+.sm .starBg,
+.sm .starFill {
+  font-size: 0.9rem;
+}
+.sm .number { font-size: 0.85rem; }
+
+.md .starBg,
+.md .starFill {
+  font-size: 1.25rem;
+}
+.md .number { font-size: 1rem; }
+
+.lg .starBg,
+.lg .starFill {
+  font-size: 1.75rem;
+}
+.lg .number { font-size: 1.25rem; }

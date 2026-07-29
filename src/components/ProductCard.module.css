@@ -1,0 +1,167 @@
+.cardLink {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.card {
+  background-color: var(--glass-bg);
+  /* Camada de tinta vinda do colorHex do produto, por cima do vidro branco.
+     Como background-image, não substitui a cor translúcida — então o
+     backdrop-filter continua valendo. */
+  background-image: linear-gradient(0deg, var(--card-tint, transparent), var(--card-tint, transparent));
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+  border: 1px solid var(--glass-border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  /* Vidro fica um pouco mais denso ao levantar, como se aproximasse. */
+  background-color: var(--glass-bg-strong);
+  box-shadow: var(--glass-highlight), var(--shadow-lg);
+}
+
+.badge {
+  position: absolute;
+  top: 0.75rem;
+  /* À direita: o canto superior esquerdo é onde a leitura começa, melhor
+     deixá-lo livre — e assim o badge não cobre a foto centralizada. */
+  right: 0.75rem;
+  background: linear-gradient(135deg, #f59e0b, var(--accent));
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.25rem 0.65rem;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  z-index: 1;
+  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.4);
+}
+
+.imagePlaceholder {
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Padding em vez de borda dura: a foto ganha ar e a emenda com o conteúdo
+     deixa de ser uma linha cortando o card. */
+  padding: 1.1rem;
+  overflow: hidden;
+}
+
+.productImage {
+  width: 100%;
+  height: 100%;
+  /* contain, não cover: o saco aparece inteiro em vez de recortado no meio,
+     e preserva a transparência do PNG/WebP enviado no admin. */
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.card:hover .productImage {
+  transform: scale(1.05);
+}
+
+.icon {
+  opacity: 0.8;
+}
+
+.content {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.category {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+  letter-spacing: 0.5px;
+}
+
+.title {
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 0.4rem;
+  line-height: 1.25;
+  letter-spacing: -0.018em;
+}
+
+.description {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.ratingRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.reviewCount {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  gap: 0.5rem;
+}
+
+.priceBlock {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Rótulo miúdo em caixa alta acima do número: joga todo o peso visual
+   no preço, que é o motivo pelo qual a pessoa está olhando o card. */
+.priceLabel {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.price {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.viewBtn {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-hover);
+  background: var(--accent-soft);
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.cardLink:hover .viewBtn {
+  background: var(--accent);
+  color: white;
+}

@@ -1,0 +1,79 @@
+.pricingSection {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.tableContainer {
+  background-color: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.tableHeader {
+  padding: 1.5rem;
+  border-bottom: 2px solid var(--primary-dark);
+}
+
+.tableHeader h2 {
+  font-size: 1.1rem;
+  color: var(--text-main);
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tableHeader p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  background-color: var(--primary-dark);
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.table td {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--secondary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: var(--background);
+}
+
+.table tbody tr:hover {
+  background-color: var(--secondary);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.textRight {
+  text-align: right !important;
+}
+
+@media (max-width: 600px) {
+  .table th, .table td {
+    padding: 0.75rem 1rem;
+  }
+}

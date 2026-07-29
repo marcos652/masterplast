@@ -1,0 +1,118 @@
+.loading {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+
+/* Antes: uppercase + letter-spacing + border-bottom. Esse conjunto é a
+   assinatura visual de tema antigo — saiu em favor de peso e tamanho. */
+.sectionTitle {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  letter-spacing: -0.028em;
+  margin-bottom: 1.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.75rem;
+}
+
+/* Header fixo tem ~5rem: sem isto, a âncora para a linha esconde o título
+   atrás do header ao rolar. */
+.section {
+  scroll-margin-top: 6rem;
+}
+
+/* --- Skeleton de carregamento ---
+   Cards fantasma no lugar do texto "Carregando produtos...", que era o
+   primeiro contato de todo visitante enquanto o Firestore responde. */
+
+.skeletonTitle,
+.skeletonLine,
+.skeletonImage {
+  background: linear-gradient(
+    90deg,
+    rgba(37, 77, 51, 0.07) 25%,
+    rgba(37, 77, 51, 0.13) 37%,
+    rgba(37, 77, 51, 0.07) 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to   { background-position: 0 0; }
+}
+
+.skeletonTitle {
+  height: 1.9rem;
+  width: min(340px, 60%);
+  margin-bottom: 1.5rem;
+  border-radius: 8px;
+}
+
+.skeletonCard {
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.skeletonImage {
+  height: 210px;
+  border-radius: 0;
+}
+
+.skeletonBody {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.skeletonLine {
+  height: 0.85rem;
+}
+
+.short { width: 40%; }
+
+.skeletonFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.price {
+  height: 1.6rem;
+  width: 38%;
+}
+
+.pill {
+  height: 2rem;
+  width: 34%;
+  border-radius: var(--radius-pill);
+}
+
+@media (max-width: 600px) {
+  .sectionTitle {
+    font-size: 1.5rem;
+  }
+}

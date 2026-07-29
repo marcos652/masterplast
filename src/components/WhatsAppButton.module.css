@@ -1,0 +1,46 @@
+.button {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background-color: #25d366;
+  color: white;
+  padding: 0.85rem 1.25rem;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  z-index: 99;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+
+.button:hover {
+  background-color: #1ebc5a;
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 6px 28px rgba(37, 211, 102, 0.65);
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.label {
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .button {
+    bottom: 1rem;
+    right: 1rem;
+    padding: 0.85rem;
+    border-radius: 50%;
+  }
+  .label {
+    display: none;
+  }
+}

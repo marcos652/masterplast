@@ -1,0 +1,150 @@
+.header {
+  /* Branco translúcido com blur: o conteúdo passa por baixo sem sujar o
+     header. Fallback sólido antes, para navegador sem backdrop-filter. */
+  background-color: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--text-main);
+  padding: 1rem;
+  /* Hairline em vez de sombra: sombra sob header claro lê como sujeira. */
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), 0 1px 12px rgba(27, 56, 37, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logoArea {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  flex-shrink: 0;
+}
+
+/* --- Navegação de linhas (chips de vidro) --- */
+
+.nav {
+  display: flex;
+  gap: 0.4rem;
+  /* Ocupa o vão que existia entre logo e carrinho. */
+  flex: 1;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.navChip {
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+  color: var(--primary-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.navChip:hover {
+  background-color: var(--primary);
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* Abaixo de 900px o header não cabe logo + 3 chips + carrinho na mesma
+   linha: a navegação passa para uma segunda linha, rolável na horizontal. */
+@media (max-width: 900px) {
+  .container {
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    flex: none;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.15rem;
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  /* Era +1px: tracking positivo em peso alto envelhece o logo. */
+  letter-spacing: -0.022em;
+  margin: 0;
+  color: var(--primary-dark);
+  line-height: 1;
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.cartButton {
+  position: relative;
+  background-color: var(--secondary);
+  color: var(--primary-dark);
+  padding: 0.75rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.cartButton:hover {
+  background-color: var(--primary);
+  color: white;
+  transform: scale(1.05);
+}
+
+.badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  /* Era vermelho: contador de itens é informação neutra, não alerta.
+     Vermelho fica reservado para promoção/urgência. */
+  background-color: var(--accent);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  height: 20px;
+  min-width: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: 1.5rem;
+  }
+}

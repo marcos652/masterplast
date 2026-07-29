@@ -1,0 +1,55 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Vitrine pública: qualquer visitante pode ler os produtos.
+    // Somente usuários autenticados (admin) podem criar/editar/excluir.
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null;
+    }
+
+    // Avaliações: leitura pública. O cliente da vitrine pode ENVIAR uma
+    // avaliação (sem login), mas ela nasce oculta e apenas o admin aprova,
+    // edita ou exclui.
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if request.auth != null || isValidPublicReview();
+      allow update, delete: if request.auth != null;
+
+      // Valida o envio anônimo: campos exatos, tipos, faixas e tamanhos.
+      // Sem isso, escrita pública aceitaria qualquer payload.
+      function isValidPublicReview() {
+        let d = request.resource.data;
+        return d.keys().hasOnly([
+                 'productId', 'author', 'rating', 'comment',
+                 'date', 'verified', 'isActive', 'createdAt', 'updatedAt'
+               ])
+            && d.keys().hasAll([
+                 'productId', 'author', 'rating', 'comment',
+                 'date', 'verified', 'isActive'
+               ])
+            // Entra pendente e nunca como "compra verificada".
+            && d.isActive == false
+            && d.verified == false
+            && d.rating is number && d.rating >= 1 && d.rating <= 5
+            && d.author is string && d.author.size() >= 2 && d.author.size() <= 60
+            && d.comment is string && d.comment.size() >= 10 && d.comment.size() <= 1000
+            && d.productId is string && d.productId.size() > 0
+            // Data no formato yyyy-mm-dd.
+            && d.date is string && d.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+            // Impede datas forjadas: precisa ser o timestamp do servidor.
+            && d.createdAt == request.time
+            && d.updatedAt == request.time
+            // O produto avaliado tem que existir.
+            && exists(/databases/$(database)/documents/products/$(d.productId));
+      }
+    }
+
+    // Nega tudo que não foi declarado acima.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
