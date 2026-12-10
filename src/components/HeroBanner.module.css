@@ -142,5 +142,5 @@
 @media (max-width: 860px) {
   .hero { padding: 2.5rem 1.25rem 2rem; }
   .inner { grid-template-columns: 1fr; }
-  .visual { height: 290px; order: -1; }
+  .visual { height: 280px; }
 }
