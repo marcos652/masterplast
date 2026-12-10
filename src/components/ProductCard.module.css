@@ -5,17 +5,15 @@
 }
 
 .card {
-  background-color: var(--glass-bg);
+  background-color: var(--surface);
   /* Camada de tinta vinda do colorHex do produto, por cima do vidro branco.
      Como background-image, não substitui a cor translúcida — então o
      backdrop-filter continua valendo. */
-  background-image: linear-gradient(0deg, var(--card-tint, transparent), var(--card-tint, transparent));
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  /* tint por colorHex desativado: em produtos pretos deixava o card cinza */
   border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: var(--glass-highlight), var(--shadow-sm);
-  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
   display: flex;
   flex-direction: column;
@@ -26,8 +24,7 @@
 .card:hover {
   transform: translateY(-4px);
   /* Vidro fica um pouco mais denso ao levantar, como se aproximasse. */
-  background-color: var(--glass-bg-strong);
-  box-shadow: var(--glass-highlight), var(--shadow-lg);
+  box-shadow: var(--shadow-lg);
 }
 
 .badge {
@@ -36,20 +33,21 @@
   /* À direita: o canto superior esquerdo é onde a leitura começa, melhor
      deixá-lo livre — e assim o badge não cobre a foto centralizada. */
   right: 0.75rem;
-  background: linear-gradient(135deg, #f59e0b, var(--accent));
-  color: white;
-  font-size: 0.7rem;
-  font-weight: 800;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.68rem;
+  font-weight: 600;
   padding: 0.25rem 0.65rem;
   border-radius: 50px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.02em;
   z-index: 1;
-  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.4);
 }
 
 .imagePlaceholder {
-  height: 210px;
+  height: 200px;
+  margin: 0.6rem 0.6rem 0;
+  border-radius: calc(var(--radius) - 6px);
+  background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -84,8 +82,8 @@
 }
 
 .category {
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.7rem;
+  font-weight: 600;
   text-transform: uppercase;
   color: var(--text-muted);
   margin-bottom: 0.25rem;
@@ -93,8 +91,8 @@
 }
 
 .title {
-  font-size: 1.06rem;
-  font-weight: 800;
+  font-size: 1rem;
+  font-weight: 600;
   color: var(--primary-dark);
   margin-bottom: 0.4rem;
   line-height: 1.25;
@@ -143,16 +141,16 @@
 }
 
 .price {
-  font-size: 1.6rem;
-  font-weight: 800;
+  font-size: 1.35rem;
+  font-weight: 700;
   color: var(--primary-dark);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   line-height: 1.1;
 }
 
 .viewBtn {
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--accent-text);
   background: var(--accent-soft);
   padding: 0.5rem 0.9rem;

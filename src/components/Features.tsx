@@ -4,23 +4,23 @@ import styles from './Features.module.css';
 export function Features() {
   const features = [
     {
-      icon: <BicepsFlexed size={36} className={styles.iconBiceps} />,
-      title: 'RESISTÊNCIA INDUSTRIAL',
+      icon: <BicepsFlexed size={26} className={styles.iconBiceps} />,
+      title: 'Resistência industrial',
       description: 'Filme tubular de polietileno de alta densidade.',
     },
     {
-      icon: <CircleDollarSign size={36} className={styles.iconDollar} />,
-      title: 'ECONOMIA REAL',
+      icon: <CircleDollarSign size={26} className={styles.iconDollar} />,
+      title: 'Economia real',
       description: 'Preço imbatível direto da fonte, sem intermediários.',
     },
     {
-      icon: <Recycle size={36} className={styles.iconRecycle} />,
-      title: 'SUSTENTABILIDADE',
+      icon: <Recycle size={26} className={styles.iconRecycle} />,
+      title: 'Sustentabilidade',
       description: 'Processos otimizados e material reciclável.',
     },
     {
-      icon: <Truck size={36} className={styles.iconTruck} />,
-      title: 'ENTREGA RÁPIDA',
+      icon: <Truck size={26} className={styles.iconTruck} />,
+      title: 'Entrega rápida',
       description: 'Logística eficiente para sua empresa não parar.',
     },
   ];

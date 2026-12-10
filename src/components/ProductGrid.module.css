@@ -8,15 +8,15 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
-  margin-top: 2rem;
+  gap: 3.5rem;
+  margin-top: 1rem;
 }
 
 /* Antes: uppercase + letter-spacing + border-bottom. Esse conjunto é a
    assinatura visual de tema antigo — saiu em favor de peso e tamanho. */
 .sectionTitle {
-  font-size: 1.9rem;
-  font-weight: 800;
+  font-size: 1.6rem;
+  font-weight: 650;
   color: var(--primary-dark);
   letter-spacing: -0.028em;
   margin-bottom: 1.5rem;
@@ -24,8 +24,8 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+  gap: 1.5rem;
 }
 
 /* Header fixo tem ~5rem: sem isto, a âncora para a linha esconde o título

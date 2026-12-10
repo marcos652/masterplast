@@ -2,40 +2,45 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
-  margin-bottom: 3rem;
+  margin-bottom: 1.5rem;
 }
 
 .card {
-  background-color: var(--surface);
+  background-color: transparent;
   border-radius: var(--radius);
-  padding: 1.5rem;
+  padding: 1.25rem 1rem;
   text-align: center;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  border: 1px solid var(--border);
+  box-shadow: none;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  border: 1px solid transparent;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
 .card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--primary);
+  transform: translateY(-3px);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--border);
 }
 
-.iconWrapper {
-  margin-bottom: 1rem;
+  .iconWrapper {
+  margin-bottom: 0.9rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.iconBiceps { color: #f59e0b; }
-.iconDollar { color: #eab308; }
-.iconRecycle { color: #22c55e; }
-.iconTruck { color: #ef4444; }
+.iconBiceps, .iconDollar, .iconRecycle, .iconTruck { color: var(--primary); }
 
 .title {
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 0.92rem;
+  font-weight: 600;
   color: var(--primary-dark);
   margin-bottom: 0.5rem;
   line-height: 1.3;

@@ -49,7 +49,7 @@
   box-shadow: var(--glass-highlight), var(--shadow-sm);
   color: var(--primary-dark);
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 500;
   padding: 0.45rem 1rem;
   border-radius: var(--radius-pill);
   white-space: nowrap;
@@ -87,8 +87,8 @@
 }
 
 .title {
-  font-size: 1.8rem;
-  font-weight: 800;
+  font-size: 1.6rem;
+  font-weight: 700;
   /* Era +1px: tracking positivo em peso alto envelhece o logo. */
   letter-spacing: -0.022em;
   margin: 0;
