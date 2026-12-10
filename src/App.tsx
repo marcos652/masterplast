@@ -6,6 +6,8 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { Header } from './components/Header';
 import { HeroBanner } from './components/HeroBanner';
 import { Features } from './components/Features';
+import { HowItWorks } from './components/HowItWorks';
+import { Footer } from './components/Footer';
 import { ProductGrid } from './components/ProductGrid';
 import { CartSidebar } from './components/CartSidebar';
 import { WhatsAppButton } from './components/WhatsAppButton';
@@ -28,6 +30,8 @@ function StoreFront() {
       <main className="main-content">
         <Features />
         <ProductGrid />
+        <HowItWorks />
+        <Footer />
       </main>
       <CartSidebar />
       <WhatsAppButton />

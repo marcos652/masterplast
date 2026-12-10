@@ -28,6 +28,7 @@ export function ProductGrid() {
   const [firestoreProducts, setFirestoreProducts] = useState<FirestoreProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [active, setActive] = useState<string>('Todas');
 
   useEffect(() => {
     const unsub = subscribeToProducts(
@@ -103,9 +104,25 @@ export function ProductGrid() {
 
   return (
     <div className={styles.container} id="products-section">
-      {categories.map((category) => (
+      <div className={styles.head}>
+        <h2 className={styles.sectionTitle}>Nossos produtos</h2>
+        <div className={styles.tabs} role="tablist" aria-label="Filtrar por linha">
+          {['Todas', ...categories].map((c) => (
+            <button
+              key={c}
+              role="tab"
+              aria-selected={active === c}
+              className={`${styles.tab} ${active === c ? styles.tabActive : ''}`}
+              onClick={() => setActive(c)}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+      </div>
+      {categories.filter((c) => active === 'Todas' || c === active).map((category) => (
         <div key={category} id={categorySlug(category)} className={styles.section}>
-          <h2 className={styles.sectionTitle}>Linha {category}</h2>
+          <h3 className={styles.lineTitle}>Linha {category}</h3>
           <div className={styles.grid}>
             {activeProducts
               .filter((p) => p.category === category)

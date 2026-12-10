@@ -79,6 +79,7 @@
   --success-border: #bbf7d0;
   --success-text: #15803d;
 
+  --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
   --radius: 18px;
   --radius-sm: 10px;
   --radius-pill: 999px;
@@ -179,6 +180,7 @@ body {
 /* Tracking negativo em peso alto: o detalhe que separa um título atual de um
    título de tema antigo. Quanto maior o texto, mais apertado. */
 h1, h2, h3 {
+  font-family: var(--font-display);
   font-weight: 650;
   letter-spacing: -0.02em;
   line-height: 1.18;

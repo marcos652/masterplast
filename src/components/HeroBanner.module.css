@@ -1,149 +1,146 @@
 .hero {
   position: relative;
-  /* Antes: gradiente verde escuro com texto branco. Agora claro — branco
-     descendo para um verde pálido, para o hero não "cortar" a página. */
-  /* Translúcido para as manchas de cor do body atravessarem — é o que dá
-     às pílulas de vidro algo real para desfocar. */
-  background: linear-gradient(
-    168deg,
-    var(--hero-from) 0%,
-    var(--hero-via) 55%,
-    var(--hero-to) 100%
-  );
-  color: var(--text-main);
-  padding: 4.5rem 1.5rem 3.5rem;
-  text-align: center;
+  padding: 3.5rem 1.5rem 3rem;
   overflow: hidden;
-  
+  background: linear-gradient(180deg, var(--hero-from) 0%, var(--hero-via) 60%, transparent 100%);
 }
 
-.hero::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  /* Brilho muito mais discreto: sobre fundo claro, o mesmo valor de antes
-     viraria uma mancha. */
-  background: radial-gradient(ellipse at center, var(--hero-glow) 0%, transparent 62%);
-  pointer-events: none;
-}
-
-.overlay {
-  position: absolute;
-  inset: 0;
-  /* Padrão em verde escuro: o original era branco, invisível sobre claro. */
-  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23254d33' fill-opacity='0.035'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-}
-
-/* O padrão é um data URI: a cor está dentro do SVG e não aceita variável CSS.
-   Então no escuro trocamos a imagem inteira por uma versão clara. */
-:global(:root[data-theme='dark']) .overlay {
-  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.030'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 1rem;
 }
 
 .content {
-  position: relative;
-  max-width: 750px;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
+  align-items: flex-start;
+  gap: 1.35rem;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background-color: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
+  background: var(--secondary);
   color: var(--primary);
   font-size: 0.78rem;
   font-weight: 600;
-  padding: 0.35rem 1rem;
+  padding: 0.35rem 0.9rem;
   border-radius: var(--radius-pill);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  box-shadow: var(--glass-highlight), var(--shadow-sm);
+  letter-spacing: 0.02em;
 }
 
 .title {
-  font-size: 2.7rem;
-  font-weight: 650;
-  line-height: 1.15;
-  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 3.3rem);
+  font-weight: 700;
+  line-height: 1.1;
   color: var(--primary-dark);
-  letter-spacing: -0.032em;
+  letter-spacing: -0.03em;
 }
 
 .highlight {
-  color: var(--accent);
+  color: var(--primary);
+  background: linear-gradient(transparent 62%, var(--accent-soft) 62%);
 }
 
 .subtitle {
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   color: var(--text-muted);
-  line-height: 1.6;
-  max-width: 580px;
-  margin: 0;
+  line-height: 1.65;
+  max-width: 500px;
 }
 
-.badges {
+.actions {
   display: flex;
-  gap: 1rem;
   flex-wrap: wrap;
-  justify-content: center;
+  gap: 0.75rem;
 }
 
-.badgeItem {
-  display: flex;
+.ctaBtn,
+.ghostBtn {
+  display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--primary-dark);
-  background-color: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  padding: 0.5rem 1.1rem;
+  gap: 0.5rem;
+  padding: 0.85rem 1.7rem;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-highlight), var(--shadow-sm);
+  font-weight: 600;
+  font-size: 0.98rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .ctaBtn {
-  margin-top: 0.5rem;
-  background-color: var(--accent);
-  color: white;
-  padding: 0.9rem 2.5rem;
-  border-radius: var(--radius-pill);
-  font-weight: 600;
-  font-size: 1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: all 0.25s ease;
-  box-shadow: 0 6px 20px -6px rgba(249, 115, 22, 0.45);
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 8px 22px -8px rgba(249, 115, 22, 0.55);
 }
 
 .ctaBtn:hover {
-  background-color: var(--accent-hover);
+  background: var(--accent-hover);
   transform: translateY(-2px);
-  box-shadow: 0 6px 28px rgba(249, 115, 22, 0.45);
 }
 
-@media (max-width: 768px) {
-  .hero {
-    padding: 3.5rem 1.25rem 3rem;
-  }
-  .title {
-    font-size: 2rem;
-  }
-  .subtitle {
-    font-size: 1rem;
-  }
+.ghostBtn {
+  background: var(--surface);
+  color: var(--primary-dark);
+  border: 1px solid var(--border);
+}
+
+.ghostBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.perks li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.perks svg {
+  color: var(--primary);
+}
+
+/* ---- Composição de fotos ---- */
+.visual {
+  position: relative;
+  height: 400px;
+}
+
+.blob {
+  position: absolute;
+  inset: 4% 2% 2% 8%;
+  border-radius: 40px;
+  background: linear-gradient(145deg, var(--secondary), var(--accent-soft));
+}
+
+.img {
+  position: absolute;
+  object-fit: cover;
+  border-radius: 22px;
+  border: 4px solid var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.imgMain  { width: 62%; height: 78%; left: 20%; top: 6%; z-index: 2; }
+.imgBack  { width: 34%; height: 36%; left: 0;   bottom: 4%; z-index: 3; }
+.imgFront { width: 34%; height: 36%; right: 0;  bottom: 0;  z-index: 3; }
+
+@media (max-width: 860px) {
+  .hero { padding: 2.5rem 1.25rem 2rem; }
+  .inner { grid-template-columns: 1fr; }
+  .visual { height: 290px; order: -1; }
 }

@@ -33,8 +33,8 @@
   /* À direita: o canto superior esquerdo é onde a leitura começa, melhor
      deixá-lo livre — e assim o badge não cobre a foto centralizada. */
   right: 0.75rem;
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--secondary);
+  color: var(--primary);
   font-size: 0.68rem;
   font-weight: 600;
   padding: 0.25rem 0.65rem;
@@ -47,7 +47,7 @@
   height: 200px;
   margin: 0.6rem 0.6rem 0;
   border-radius: calc(var(--radius) - 6px);
-  background: #fff;
+  background: linear-gradient(160deg, var(--surface-subtle), var(--secondary));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -63,6 +63,7 @@
   /* contain, não cover: o saco aparece inteiro em vez de recortado no meio,
      e preserva a transparência do PNG/WebP enviado no admin. */
   object-fit: contain;
+  mix-blend-mode: multiply;
   transition: transform 0.35s ease;
 }
 
@@ -162,4 +163,48 @@
 .cardLink:hover .viewBtn {
   background: var(--accent);
   color: white;
+}
+
+/* Selo de medida sobre a foto, no canto oposto ao badge. */
+.size {
+  position: absolute;
+  top: 0.95rem;
+  left: 0.95rem;
+  z-index: 1;
+  background: var(--surface);
+  color: var(--primary-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+
+.addBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--on-primary);
+  background: var(--primary);
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.addBtn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+/* Entrada suave dos cards ao aparecer. */
+.card {
+  animation: cardIn 0.45s ease backwards;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
 }

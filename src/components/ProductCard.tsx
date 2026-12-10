@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import type { Product } from '../context/CartContext';
-import { Package } from 'lucide-react';
+import { Package, ShoppingBag } from 'lucide-react';
+import { useCart } from '../context/CartContext';
 import { StarRating } from './StarRating';
 import { useReviews } from '../context/ReviewsContext';
-import { hexToRgba } from '../lib/styleUtils';
 import styles from './ProductCard.module.css';
 
 interface ProductCardProps {
@@ -13,24 +13,30 @@ interface ProductCardProps {
 export function ProductCard({ product }: ProductCardProps) {
   const { getReviews } = useReviews();
   const reviews = getReviews(product.id);
+  const { addItem } = useCart();
+  // Medida em litros extraída do nome (ex.: "Saco para lixo 100L") para virar selo.
+  const size = product.name.match(/(\d+)\s*l\b/i)?.[1];
+
+  const handleAdd = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    addItem(product, 1);
+  };
 
   const formattedPrice = new Intl.NumberFormat('pt-BR', {
     style: 'currency',
     currency: 'BRL',
   }).format(product.price);
 
-  // O colorHex tinge o vidro do card, dando identidade visual a cada linha
-  // de produto na grade. Alfa baixo para não brigar com a foto.
-  const tint = hexToRgba(product.colorHex, 0.09) ?? 'transparent';
-
   return (
     <Link to={`/produto/${product.id}`} className={styles.cardLink}>
-      <div className={styles.card} style={{ '--card-tint': tint } as React.CSSProperties}>
+      <div className={styles.card}>
         {product.badge && (
           <span className={styles.badge}>{product.badge}</span>
         )}
         {/* Com foto, o fundo fica transparente para o vidro do card aparecer.
             Sem foto, o colorHex preenche o espaço atrás do ícone. */}
+        {size && <span className={styles.size}>{size}L</span>}
         <div className={styles.imagePlaceholder} style={{ backgroundColor: product.imageUrl ? 'transparent' : (product.colorHex || 'var(--secondary)') }}>
           {product.imageUrl ? (
             <img src={product.imageUrl} alt={product.name} className={styles.productImage} />
@@ -54,7 +60,9 @@ export function ProductCard({ product }: ProductCardProps) {
               <span className={styles.priceLabel}>por pacote</span>
               <span className={styles.price}>{formattedPrice}</span>
             </div>
-            <span className={styles.viewBtn}>Ver produto →</span>
+            <button type="button" className={styles.addBtn} onClick={handleAdd} aria-label={`Adicionar ${product.name} ao carrinho`}>
+              <ShoppingBag size={16} /> Adicionar
+            </button>
           </div>
         </div>
       </div>
